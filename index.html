@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
-    <title>River Run - Canoe Adventure</title>
+    <title>River Run - Canoe Adventure | Fixed Gameplay</title>
     <style>
         * {
             user-select: none;
@@ -22,7 +22,6 @@
             touch-action: none;
         }
 
-        /* Game container */
         .game-container {
             position: relative;
             width: 100vw;
@@ -42,7 +41,6 @@
             cursor: crosshair;
         }
 
-        /* UI overlays */
         .ui-panel {
             position: absolute;
             z-index: 20;
@@ -51,56 +49,25 @@
             text-shadow: 2px 2px 0 #00000055;
         }
 
-        .score-panel {
-            top: 15px;
-            left: 20px;
-            color: #6fd9ff;
-            font-size: 1.4rem;
-            letter-spacing: 1px;
-        }
-
-        .highscore-panel {
-            top: 55px;
-            left: 20px;
-            color: #ffaa44;
-            font-size: 1.1rem;
-        }
-
+        .score-panel { top: 15px; left: 20px; color: #6fd9ff; font-size: 1.4rem; letter-spacing: 1px; }
+        .highscore-panel { top: 55px; left: 20px; color: #ffaa44; font-size: 1.1rem; }
         .level-badge {
-            top: 15px;
-            right: 20px;
-            background: #1f3b6e;
-            padding: 8px 18px;
-            border-radius: 40px;
-            color: white;
-            font-weight: bold;
-            font-size: 1rem;
-            backdrop-filter: blur(4px);
-            pointer-events: none;
-            box-shadow: 0 0 8px #2a6faa;
-            border: 1px solid #6ac8ff;
+            top: 15px; right: 20px; background: #1f3b6e; padding: 8px 18px; border-radius: 40px;
+            color: white; font-weight: bold; font-size: 1rem; backdrop-filter: blur(4px);
+            pointer-events: none; box-shadow: 0 0 8px #2a6faa; border: 1px solid #6ac8ff;
         }
 
-        /* screens (login, menu, etc) */
         .screen {
             position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
+            top: 0; left: 0; width: 100%; height: 100%;
             background: radial-gradient(circle at 20% 30%, #0c1126, #01050f);
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            z-index: 100;
-            backdrop-filter: blur(2px);
-            overflow-y: auto;
+            display: flex; flex-direction: column; align-items: center; justify-content: center;
+            z-index: 100; backdrop-filter: blur(2px); overflow-y: auto;
             font-family: 'Segoe UI', system-ui;
         }
 
         .glass-card {
-            background: rgba(10, 20, 35, 0.85);
+            background: rgba(10, 20, 35, 0.9);
             backdrop-filter: blur(12px);
             border-radius: 48px;
             padding: 30px 40px;
@@ -110,98 +77,29 @@
             box-shadow: 0 20px 35px rgba(0,0,0,0.5);
         }
 
-        input {
-            width: 100%;
-            padding: 12px;
-            margin: 10px 0;
-            background: #1e2a3a;
-            border: none;
-            border-radius: 60px;
-            color: white;
-            font-size: 1rem;
-            text-align: center;
-            outline: none;
-            font-family: monospace;
-        }
-
+        input { width: 100%; padding: 12px; margin: 10px 0; background: #1e2a3a; border: none; border-radius: 60px; color: white; font-size: 1rem; text-align: center; outline: none; font-family: monospace; }
         button {
-            background: #2c7da0;
-            border: none;
-            padding: 12px 18px;
-            margin: 8px;
-            border-radius: 60px;
-            color: white;
-            font-weight: bold;
-            font-size: 1.1rem;
-            width: 200px;
-            cursor: pointer;
-            transition: 0.2s;
-            font-family: inherit;
-            box-shadow: 0 4px 0 #0f2c3b;
+            background: #2c7da0; border: none; padding: 12px 18px; margin: 8px; border-radius: 60px;
+            color: white; font-weight: bold; font-size: 1.1rem; width: 200px; cursor: pointer;
+            transition: 0.2s; font-family: inherit; box-shadow: 0 4px 0 #0f2c3b;
         }
-
-        button:active {
-            transform: translateY(2px);
-            box-shadow: 0 1px 0 #0f2c3b;
-        }
-
-        .danger-btn {
-            background: #b13e3e;
-            box-shadow: 0 4px 0 #632020;
-        }
-
-        .title {
-            font-size: 2.6rem;
-            font-weight: bold;
-            background: linear-gradient(135deg, #b9f2ff, #7ac7ff);
-            -webkit-background-clip: text;
-            background-clip: text;
-            color: transparent;
-            margin-bottom: 10px;
-        }
-
-        .sub {
-            color: #ffbd7a;
-            margin-bottom: 20px;
-        }
-
-        .flex-buttons {
-            display: flex;
-            gap: 16px;
-            justify-content: center;
-            flex-wrap: wrap;
-        }
-
-        .message-popup {
-            background: #07141ecc;
-            backdrop-filter: blur(6px);
-            border-radius: 30px;
-            padding: 20px;
-            position: fixed;
-            top: 40%;
-            left: 50%;
-            transform: translate(-50%, -50%);
-            z-index: 200;
-            text-align: center;
-            border: 1px solid gold;
-            min-width: 250px;
-        }
-
-        .hidden {
-            display: none;
-        }
+        button:active { transform: translateY(2px); box-shadow: 0 1px 0 #0f2c3b; }
+        .danger-btn { background: #b13e3e; box-shadow: 0 4px 0 #632020; }
+        .title { font-size: 2.6rem; font-weight: bold; background: linear-gradient(135deg, #b9f2ff, #7ac7ff); -webkit-background-clip: text; background-clip: text; color: transparent; margin-bottom: 10px; }
+        .sub { color: #ffbd7a; margin-bottom: 20px; }
+        .hidden { display: none; }
+        .warning { color: #ffaa66; font-size: 0.8rem; margin-top: 5px; }
     </style>
 </head>
 <body>
 <div class="game-container" id="gameContainer">
     <canvas id="gameCanvas" width="1200" height="800"></canvas>
 
-    <!-- UI elements -->
     <div class="ui-panel score-panel" id="scoreUI">🏞️ DISTANCE: 0 m</div>
     <div class="ui-panel highscore-panel" id="highscoreUI">🏆 HIGH SCORE: 0</div>
     <div class="ui-panel level-badge" id="levelUI">🌊 LEVEL 1/5</div>
 
-    <!-- Dynamic screens -->
+    <!-- SCREENS -->
     <div id="loginScreen" class="screen">
         <div class="glass-card">
             <div class="title">RIVER RUN</div>
@@ -293,21 +191,19 @@
             const data = localStorage.getItem(this.usersKey);
             return data ? JSON.parse(data) : {};
         }
-        saveUsers() {
-            localStorage.setItem(this.usersKey, JSON.stringify(this.users));
-        }
+        saveUsers() { localStorage.setItem(this.usersKey, JSON.stringify(this.users)); }
         register(username, password) {
-            if (this.users[username]) return [false, "Username already exists!"];
-            if (password.length < 3) return [false, "Password must be at least 3 characters!"];
+            if (this.users[username]) return [false, "Username exists!"];
+            if (password.length < 3) return [false, "Password min 3 characters!"];
             this.users[username] = { password, high_score: 0, total_plays: 0, total_score: 0 };
             this.saveUsers();
             return [true, "Registration successful!"];
         }
         login(username, password) {
-            if (!this.users[username]) return [false, "Username not found!"];
-            if (this.users[username].password !== password) return [false, "Incorrect password!"];
+            if (!this.users[username]) return [false, "User not found!"];
+            if (this.users[username].password !== password) return [false, "Wrong password!"];
             this.currentUser = username;
-            return [true, `Welcome back, ${username}!`];
+            return [true, `Welcome ${username}!`];
         }
         logout() { this.currentUser = null; }
         updateStats(score) {
@@ -318,10 +214,7 @@
             user.total_score += score;
             this.saveUsers();
         }
-        getHighScore() {
-            if (!this.currentUser) return 0;
-            return this.users[this.currentUser].high_score;
-        }
+        getHighScore() { return this.currentUser ? this.users[this.currentUser].high_score : 0; }
         getStats() {
             if (!this.currentUser) return null;
             const u = this.users[this.currentUser];
@@ -329,33 +222,33 @@
         }
     }
 
-    // ---------- GAME ENGINE ----------
+    // ---------- FIXED GAME ENGINE (fully functional) ----------
     class RiverRunGame {
-        constructor(canvas, onGameOver, onVictory, onLevelUp, getHighScoreFn) {
+        constructor(canvas, onLevelUpCallback, getHighScoreFn) {
             this.canvas = canvas;
             this.ctx = canvas.getContext('2d');
-            this.onGameOver = onGameOver;
-            this.onVictory = onVictory;
-            this.onLevelUp = onLevelUp;
+            this.onLevelUp = onLevelUpCallback;
             this.getHighScoreFn = getHighScoreFn;
             this.active = false;
-            this.paused = false;
             this.score = 0;
             this.level = 1;
             this.startTime = 0;
             
             // player
-            this.px = 0.1, this.py = 0.5;
-            this.targetX = 0.1, this.targetY = 0.5;
+            this.px = 0.1;
+            this.py = 0.5;
+            this.targetX = 0.1;
+            this.targetY = 0.5;
             this.rotation = 0;
-            this.shipScale = 1;
             this.w = window.innerWidth;
             this.h = window.innerHeight;
             
             this.obstacles = [];
             this.projectiles = [];
-            this.spawnTimer = 0;
-            this.shootTimer = 0;
+            this.spawnCounter = 0;
+            this.shootCounter = 0;
+            this.lastTimestamp = 0;
+            
             this.resize();
             window.addEventListener('resize', () => this.resize());
             this.setupControls();
@@ -383,10 +276,10 @@
                 }
                 let canvasX = (clientX - rect.left) * scaleX;
                 let canvasY = (clientY - rect.top) * scaleY;
-                return { x: Math.min(1, Math.max(0, canvasX / this.w)), y: Math.min(1, Math.max(0, canvasY / this.h)) };
+                return { x: Math.min(0.98, Math.max(0.02, canvasX / this.w)), y: Math.min(0.98, Math.max(0.02, canvasY / this.h)) };
             };
             const move = (e) => {
-                if (!this.active || this.paused) return;
+                if (!this.active) return;
                 const pos = getPos(e);
                 this.targetX = pos.x;
                 this.targetY = pos.y;
@@ -400,34 +293,41 @@
         
         start(level = 1) {
             this.active = true;
-            this.paused = false;
             this.level = level;
             this.score = 0;
             this.startTime = performance.now() / 1000;
-            this.px = 0.1; this.py = 0.5;
-            this.targetX = 0.1; this.targetY = 0.5;
+            this.px = 0.1;
+            this.py = 0.5;
+            this.targetX = 0.1;
+            this.targetY = 0.5;
             this.obstacles = [];
             this.projectiles = [];
-            this.spawnTimer = 0;
-            this.shootTimer = 0;
+            this.spawnCounter = 0;
+            this.shootCounter = 0;
+            this.rotation = 0;
         }
         
-        getSpawnInterval() { return Math.max(20, 55 - this.level * 6); }
-        getScrollSpeed(t) { 
-            let base = [0.002, 0.0035, 0.005, 0.0065, 0.008][this.level-1] || 0.008;
-            let accel = [0.000012, 0.000022, 0.000032, 0.000042, 0.000052][this.level-1] || 0.000052;
+        getSpawnDelayFrames() { 
+            // dynamic spawn: higher level = more frequent
+            let delay = Math.max(25, 55 - this.level * 5);
+            return Math.floor(delay);
+        }
+        getScrollSpeed(t) {
+            let base = [0.0025, 0.004, 0.0055, 0.007, 0.009][this.level-1] || 0.009;
+            let accel = [0.00001, 0.00002, 0.00003, 0.00004, 0.00005][this.level-1] || 0.00005;
             return (base + t * accel) * this.w;
         }
-        getShootInterval() { return Math.max(35, 95 - this.level * 10); }
+        getShootDelayFrames() {
+            return Math.max(40, 90 - this.level * 8);
+        }
         
         spawnObstacle() {
-            const wBoat = this.w * 0.08;
-            const hBoat = this.h * 0.09;
+            const wBoat = this.w * 0.085;
+            const hBoat = this.h * 0.1;
             const y = Math.random() * (this.h * 0.8) + this.h * 0.1;
             const xPos = this.w + wBoat;
             this.obstacles.push({
-                x: xPos, y: y, w: wBoat, h: hBoat,
-                type: 'enemy'
+                x: xPos, y: y, w: wBoat, h: hBoat
             });
         }
         
@@ -439,62 +339,66 @@
             let dx = px - cx;
             let dy = py - cy;
             let angle = Math.atan2(dy, dx);
-            if (Math.random() < 0.5) angle += (Math.random() - 0.5) * 1.2;
-            const speed = (3 + this.level * 0.7) * (this.w / 1000);
+            // 50% accuracy randomness
+            if (Math.random() < 0.5) angle += (Math.random() - 0.5) * 1.3;
+            const speed = (3.5 + this.level * 0.6) * (this.w / 1000);
             this.projectiles.push({
                 x: cx, y: cy,
                 vx: Math.cos(angle) * speed,
                 vy: Math.sin(angle) * speed,
-                rad: 6
+                rad: 7
             });
         }
         
         checkCollision(px, py, ob) {
             const closestX = Math.max(ob.x, Math.min(px, ob.x + ob.w));
             const closestY = Math.max(ob.y, Math.min(py, ob.y + ob.h));
-            const dx = px - closestX, dy = py - closestY;
+            const dx = px - closestX;
+            const dy = py - closestY;
             const dist = Math.hypot(dx, dy);
             return dist < (this.w * 0.045);
         }
         
         update(deltaTime) {
-            if (!this.active || this.paused) return false;
+            if (!this.active) return 'inactive';
             const now = performance.now() / 1000;
             let t = now - this.startTime;
             this.score = Math.floor(t * 10);
             
-            // movement
+            // ----- player movement (smooth follow) -----
             let dxTar = this.targetX - this.px;
             let dyTar = this.targetY - this.py;
             let dist = Math.hypot(dxTar, dyTar);
-            if (dist > 0.01) {
-                let move = Math.min(0.012, dist);
+            if (dist > 0.008) {
+                let move = Math.min(0.013, dist);
                 this.rotation = Math.atan2(dyTar, dxTar);
                 this.px += Math.cos(this.rotation) * move;
                 this.py += Math.sin(this.rotation) * move;
             }
-            this.px = Math.min(0.95, Math.max(0.05, this.px));
-            this.py = Math.min(0.95, Math.max(0.05, this.py));
+            this.px = Math.min(0.96, Math.max(0.04, this.px));
+            this.py = Math.min(0.96, Math.max(0.04, this.py));
             
-            // Spawn logic
-            this.spawnTimer++;
-            if (this.spawnTimer >= this.getSpawnInterval()) {
-                this.spawnTimer = 0;
+            // spawn obstacles based on frame counter (rough 60fps)
+            this.spawnCounter++;
+            if (this.spawnCounter >= this.getSpawnDelayFrames()) {
+                this.spawnCounter = 0;
                 this.spawnObstacle();
             }
-            this.shootTimer++;
-            if (this.shootTimer >= this.getShootInterval() && this.obstacles.length) {
-                this.shootTimer = 0;
-                let shooter = this.obstacles[Math.floor(Math.random() * this.obstacles.length)];
-                this.spawnProjectile(shooter);
+            
+            // enemy shoot
+            this.shootCounter++;
+            if (this.shootCounter >= this.getShootDelayFrames() && this.obstacles.length > 0) {
+                this.shootCounter = 0;
+                let randomIndex = Math.floor(Math.random() * this.obstacles.length);
+                this.spawnProjectile(this.obstacles[randomIndex]);
             }
             
             const scrollSpeed = this.getScrollSpeed(t);
-            // update obstacles
-            for (let i=0; i<this.obstacles.length; i++) {
+            // update obstacles & collision
+            for (let i = 0; i < this.obstacles.length; i++) {
                 const ob = this.obstacles[i];
                 ob.x -= scrollSpeed;
-                if (ob.x + ob.w < 0) {
+                if (ob.x + ob.w < -50) {
                     this.obstacles.splice(i,1);
                     i--;
                     continue;
@@ -507,39 +411,41 @@
                 }
             }
             
-            // projectiles
+            // projectiles update & collision
             for (let i=0; i<this.projectiles.length; i++) {
                 const p = this.projectiles[i];
                 p.x += p.vx;
                 p.y += p.vy;
                 const playerX = this.px * this.w;
                 const playerY = this.py * this.h;
-                if (Math.hypot(playerX - p.x, playerY - p.y) < (this.w * 0.05)) {
+                if (Math.hypot(playerX - p.x, playerY - p.y) < (this.w * 0.055)) {
                     this.active = false;
                     return 'gameover';
                 }
-                if (p.x < -100 || p.x > this.w+100 || p.y < -100 || p.y > this.h+100) {
+                if (p.x < -200 || p.x > this.w+200 || p.y < -200 || p.y > this.h+200) {
                     this.projectiles.splice(i,1);
                     i--;
                 }
             }
             
-            // level progression
-            if (this.level === 1 && this.score >= 100) this.levelUp(2);
-            else if (this.level === 2 && this.score >= 220) this.levelUp(3);
-            else if (this.level === 3 && this.score >= 400) this.levelUp(4);
-            else if (this.level === 4 && this.score >= 650) this.levelUp(5);
+            // LEVEL PROGRESSION (milestones)
+            let newLevel = this.level;
+            if (this.level === 1 && this.score >= 100) newLevel = 2;
+            else if (this.level === 2 && this.score >= 220) newLevel = 3;
+            else if (this.level === 3 && this.score >= 400) newLevel = 4;
+            else if (this.level === 4 && this.score >= 650) newLevel = 5;
             else if (this.level === 5 && this.score >= 950) {
                 this.active = false;
                 return 'victory';
             }
+            
+            if (newLevel !== this.level) {
+                this.level = newLevel;
+                this.onLevelUp(this.level);
+                // visual feedback: spawn clear? keep obstacles but speed increases naturally.
+            }
+            
             return 'running';
-        }
-        
-        levelUp(newLevel) {
-            if (newLevel <= this.level) return;
-            this.level = newLevel;
-            this.onLevelUp(newLevel);
         }
         
         draw() {
@@ -547,64 +453,67 @@
             this.ctx.clearRect(0, 0, this.w, this.h);
             // river gradient
             const grad = this.ctx.createLinearGradient(0,0,0,this.h);
-            grad.addColorStop(0, '#062033');
-            grad.addColorStop(1, '#02121f');
+            grad.addColorStop(0, '#062c3b');
+            grad.addColorStop(1, '#01131e');
             this.ctx.fillStyle = grad;
             this.ctx.fillRect(0,0,this.w,this.h);
-            // grid lines
-            this.ctx.strokeStyle = '#2f607a55';
-            this.ctx.lineWidth = 1;
-            for (let i=0; i<this.w+50; i+=60) {
+            
+            // water lines
+            this.ctx.strokeStyle = '#2f7a9e55';
+            this.ctx.lineWidth = 1.5;
+            for (let i=0; i<this.w+60; i+=55) {
                 this.ctx.beginPath();
                 this.ctx.moveTo(i,0);
                 this.ctx.lineTo(i,this.h);
                 this.ctx.stroke();
             }
-            for (let i=0; i<this.h; i+=60) {
+            for (let i=0; i<this.h; i+=55) {
                 this.ctx.beginPath();
                 this.ctx.moveTo(0,i);
                 this.ctx.lineTo(this.w,i);
                 this.ctx.stroke();
             }
             
-            // draw enemy boats
+            // draw enemy ships (detailed)
             for (let ob of this.obstacles) {
                 // hull
                 this.ctx.fillStyle = '#7a4c2c';
                 this.ctx.beginPath();
                 this.ctx.ellipse(ob.x+ob.w/2, ob.y+ob.h/2, ob.w/2, ob.h/2, 0, 0, Math.PI*2);
                 this.ctx.fill();
-                this.ctx.fillStyle = '#ab6f3f';
-                this.ctx.fillRect(ob.x+ob.w*0.15, ob.y+ob.h*0.25, ob.w*0.7, ob.h*0.5);
-                this.ctx.fillStyle = '#a57c52';
+                this.ctx.fillStyle = '#b47c48';
+                this.ctx.fillRect(ob.x+ob.w*0.12, ob.y+ob.h*0.25, ob.w*0.76, ob.h*0.5);
+                // mast/sail
+                this.ctx.fillStyle = '#6d4c34';
+                this.ctx.fillRect(ob.x+ob.w*0.65, ob.y+ob.h*0.2, ob.w*0.08, ob.h*0.7);
+                this.ctx.fillStyle = '#f4e3b1';
                 this.ctx.beginPath();
-                this.ctx.moveTo(ob.x+ob.w*0.7, ob.y+ob.h*0.3);
-                this.ctx.lineTo(ob.x+ob.w*0.7, ob.y+ob.h*0.7);
-                this.ctx.lineTo(ob.x+ob.w*0.4, ob.y+ob.h*0.65);
+                this.ctx.moveTo(ob.x+ob.w*0.7, ob.y+ob.h*0.25);
+                this.ctx.lineTo(ob.x+ob.w*0.7, ob.y+ob.h*0.65);
+                this.ctx.lineTo(ob.x+ob.w*0.35, ob.y+ob.h*0.5);
                 this.ctx.fill();
-                this.ctx.fillStyle = '#eedd99';
+                // cannon ports
+                this.ctx.fillStyle = '#3a281c';
                 this.ctx.beginPath();
-                this.ctx.moveTo(ob.x+ob.w*0.65, ob.y+ob.h*0.25);
-                this.ctx.lineTo(ob.x+ob.w*0.65, ob.y+ob.h*0.55);
-                this.ctx.lineTo(ob.x+ob.w*0.3, ob.y+ob.h*0.5);
+                this.ctx.arc(ob.x+ob.w*0.3, ob.y+ob.h*0.7, 4, 0, Math.PI*2);
                 this.ctx.fill();
             }
             
-            // projectiles (cannonballs)
+            // cannonballs
             for (let p of this.projectiles) {
-                this.ctx.fillStyle = '#ff6a2e';
+                this.ctx.fillStyle = '#ff5e00';
                 this.ctx.shadowBlur = 8;
                 this.ctx.beginPath();
                 this.ctx.arc(p.x, p.y, 6, 0, Math.PI*2);
                 this.ctx.fill();
-                this.ctx.fillStyle = '#ffaa44';
+                this.ctx.fillStyle = '#ffc285';
                 this.ctx.beginPath();
                 this.ctx.arc(p.x, p.y, 3, 0, Math.PI*2);
                 this.ctx.fill();
                 this.ctx.shadowBlur = 0;
             }
             
-            // draw PLAYER CANOE
+            // player canoe (detailed)
             const pxDraw = this.px * this.w;
             const pyDraw = this.py * this.h;
             const angle = this.rotation;
@@ -612,50 +521,51 @@
             this.ctx.translate(pxDraw, pyDraw);
             this.ctx.rotate(angle);
             // hull
-            this.ctx.fillStyle = '#bc8f6b';
+            this.ctx.fillStyle = '#c2854b';
             this.ctx.beginPath();
-            this.ctx.ellipse(0, 0, 28, 12, 0, 0, Math.PI*2);
+            this.ctx.ellipse(0, 0, 32, 14, 0, 0, Math.PI*2);
             this.ctx.fill();
-            this.ctx.fillStyle = '#dba259';
-            this.ctx.fillRect(-20, -5, 40, 10);
+            this.ctx.fillStyle = '#e2a76a';
+            this.ctx.fillRect(-22, -6, 44, 12);
             // mast & sail
-            this.ctx.fillStyle = '#f5e2b0';
+            this.ctx.fillStyle = '#e8cf9a';
             this.ctx.beginPath();
-            this.ctx.moveTo(12, -2);
-            this.ctx.lineTo(12, -28);
-            this.ctx.lineTo(-8, -18);
+            this.ctx.moveTo(14, -3);
+            this.ctx.lineTo(14, -32);
+            this.ctx.lineTo(-10, -22);
             this.ctx.fill();
-            this.ctx.fillStyle = '#8b5a2b';
-            this.ctx.fillRect(10, -28, 3, 32);
+            this.ctx.fillStyle = '#7a4a24';
+            this.ctx.fillRect(12, -32, 4, 36);
             // paddle
-            this.ctx.fillStyle = '#6b4226';
-            this.ctx.fillRect(18, -12, 6, 32);
+            this.ctx.fillStyle = '#9b5e2c';
+            this.ctx.fillRect(22, -12, 7, 36);
+            this.ctx.fillStyle = '#cb842e';
+            this.ctx.beginPath();
+            this.ctx.ellipse(26, -4, 6, 12, 0.3, 0, Math.PI*2);
+            this.ctx.fill();
             this.ctx.restore();
             
-            // particles / wake
-            if (dist > 0.008) {
-                this.ctx.fillStyle = '#b3e4ff80';
-                for(let i=0;i<3;i++) {
-                    this.ctx.beginPath();
-                    this.ctx.arc(pxDraw-12 + (Math.random()*20), pyDraw+8, 2, 0, Math.PI*2);
-                    this.ctx.fill();
-                }
+            // wake particles
+            this.ctx.fillStyle = '#aaf0ffaa';
+            for(let i=0;i<4;i++) {
+                this.ctx.beginPath();
+                this.ctx.arc(pxDraw-18 + (Math.random()*20), pyDraw+8 + (Math.random()*8), 3, 0, Math.PI*2);
+                this.ctx.fill();
             }
         }
         
-        stopAndClear() {
+        stop() {
             this.active = false;
         }
     }
     
-    // ---------- APPLICATION CONTROLLER ----------
+    // ---------- APP CONTROLLER (fixed flow)----------
     const userManager = new UserManager();
     const canvas = document.getElementById('gameCanvas');
     let gameEngine = null;
     let animationId = null;
-    let lastTimestamp = 0;
+    let currentGameActive = false;
     
-    // UI elements
     const scoreUI = document.getElementById('scoreUI');
     const highscoreUI = document.getElementById('highscoreUI');
     const levelUI = document.getElementById('levelUI');
@@ -669,22 +579,12 @@
         victory: document.getElementById('victoryScreen')
     };
     
-    function hideAllScreens() {
-        Object.values(screens).forEach(s => s.classList.add('hidden'));
-    }
-    
-    function showScreen(screenId) {
-        hideAllScreens();
-        screens[screenId].classList.remove('hidden');
-    }
+    function hideAllScreens() { Object.values(screens).forEach(s => s.classList.add('hidden')); }
+    function showScreen(screenId) { hideAllScreens(); screens[screenId].classList.remove('hidden'); }
     
     function updateUIStats() {
-        if (userManager.currentUser) {
-            const hs = userManager.getHighScore();
-            highscoreUI.innerText = `🏆 HIGH SCORE: ${hs}`;
-        } else {
-            highscoreUI.innerText = `🏆 HIGH SCORE: 0`;
-        }
+        if (userManager.currentUser) highscoreUI.innerText = `🏆 HIGH SCORE: ${userManager.getHighScore()}`;
+        else highscoreUI.innerText = `🏆 HIGH SCORE: 0`;
         if (gameEngine && gameEngine.active) {
             scoreUI.innerText = `🏞️ DISTANCE: ${gameEngine.score} m`;
             levelUI.innerText = `🌊 LEVEL ${gameEngine.level}/5`;
@@ -693,101 +593,88 @@
     
     function startGameLoop() {
         if (animationId) cancelAnimationFrame(animationId);
-        let lastTime = performance.now();
+        let lastFrameTime = performance.now();
         function gameLoop(now) {
             if (!gameEngine || !gameEngine.active) {
-                if(gameEngine && !gameEngine.active) drawIdle();
-                else if(gameEngine) gameEngine.draw();
+                if(gameEngine) gameEngine.draw();
                 animationId = requestAnimationFrame(gameLoop);
                 return;
             }
-            let delta = Math.min(0.033, (now - lastTime) / 1000);
-            lastTime = now;
+            let delta = Math.min(0.033, (now - lastFrameTime) / 1000);
+            lastFrameTime = now;
             const status = gameEngine.update(delta);
             gameEngine.draw();
             updateUIStats();
+            
             if (status === 'gameover') {
                 const finalScore = gameEngine.score;
-                const levelReached = gameEngine.level;
+                const lvl = gameEngine.level;
                 userManager.updateStats(finalScore);
-                gameEngine.stopAndClear();
-                document.getElementById('finalScoreMsg').innerHTML = `${finalScore} meters<br>⚡ Level ${levelReached}`;
+                gameEngine.stop();
+                document.getElementById('finalScoreMsg').innerHTML = `${finalScore} meters<br>⚡ Level ${lvl}`;
                 showScreen('gameOver');
                 updateUIStats();
                 cancelAnimationFrame(animationId);
+                currentGameActive = false;
                 return;
             } else if (status === 'victory') {
                 const finalScore = gameEngine.score;
                 userManager.updateStats(finalScore);
                 document.getElementById('victoryScore').innerHTML = `FINAL SCORE: ${finalScore} m`;
                 showScreen('victory');
-                gameEngine.stopAndClear();
+                gameEngine.stop();
                 cancelAnimationFrame(animationId);
+                currentGameActive = false;
                 return;
             }
             animationId = requestAnimationFrame(gameLoop);
         }
-        function drawIdle() {
-            if(gameEngine) gameEngine.draw();
-        }
         animationId = requestAnimationFrame(gameLoop);
     }
     
-    function initGameEngine() {
-        if (gameEngine) gameEngine.stopAndClear();
-        gameEngine = new RiverRunGame(
-            canvas,
-            () => {}, 
-            () => {}, 
-            (newLvl) => { levelUI.innerText = `🌊 LEVEL ${newLvl}/5`; },
-            () => userManager.getHighScore()
-        );
-    }
-    
-    function startGameSession(level = 1) {
-        initGameEngine();
+    function initAndStartGame(level = 1) {
+        if (gameEngine) gameEngine.stop();
+        gameEngine = new RiverRunGame(canvas, (newLvl) => {
+            levelUI.innerText = `🌊 LEVEL ${newLvl}/5`;
+        }, () => userManager.getHighScore());
         gameEngine.start(level);
         startGameLoop();
-        // hide UI panels for game visibility but keep overlays
+        // ensure UI panels visible
         scoreUI.classList.remove('hidden');
         highscoreUI.classList.remove('hidden');
         levelUI.classList.remove('hidden');
-        showScreen('none');
         hideAllScreens();
         updateUIStats();
+        currentGameActive = true;
     }
     
-    function exitToMainMenu() {
-        if (gameEngine) gameEngine.active = false;
+    function exitToMain() {
+        if (gameEngine) gameEngine.stop();
         if (animationId) cancelAnimationFrame(animationId);
         showScreen('mainMenu');
         updateUIStats();
+        currentGameActive = false;
     }
     
-    // ----- EVENT LISTENERS ------
+    // Event Bindings
     document.getElementById('loginBtn').onclick = () => {
-        const uname = document.getElementById('loginUsername').value;
+        const uname = document.getElementById('loginUsername').value.trim();
         const pwd = document.getElementById('loginPassword').value;
+        if(!uname || !pwd) { alert("Enter credentials"); return; }
         const [ok, msg] = userManager.login(uname, pwd);
-        if (ok) {
-            showScreen('mainMenu');
-            updateUIStats();
-        } else alert(msg);
+        if (ok) { showScreen('mainMenu'); updateUIStats(); }
+        else alert(msg);
     };
     document.getElementById('showRegisterBtn').onclick = () => showScreen('register');
     document.getElementById('backToLoginBtn').onclick = () => showScreen('login');
     document.getElementById('registerBtn').onclick = () => {
-        const u = document.getElementById('regUser').value;
+        const u = document.getElementById('regUser').value.trim();
         const p = document.getElementById('regPass').value;
         const c = document.getElementById('regConfirm').value;
         if (p !== c) alert("Passwords don't match");
-        else {
-            const [ok, msg] = userManager.register(u, p);
-            if (ok) { alert(msg); showScreen('login'); }
-            else alert(msg);
-        }
+        else { const [ok, msg] = userManager.register(u, p); alert(msg); if(ok) showScreen('login'); }
     };
-    document.getElementById('playBtn').onclick = () => startGameSession(1);
+    document.getElementById('playBtn').onclick = () => initAndStartGame(1);
     document.getElementById('howToBtn').onclick = () => showScreen('instructions');
     document.getElementById('settingsBtn').onclick = () => {
         if(userManager.currentUser){
@@ -798,26 +685,26 @@
     };
     document.getElementById('logoutBtn').onclick = () => { userManager.logout(); showScreen('login'); updateUIStats(); };
     document.getElementById('closeSettingsBtn').onclick = () => showScreen('mainMenu');
-    document.getElementById('startFromInstructions').onclick = () => startGameSession(1);
+    document.getElementById('startFromInstructions').onclick = () => initAndStartGame(1);
     document.getElementById('backToMenuInstr').onclick = () => showScreen('mainMenu');
-    document.getElementById('restartBtn').onclick = () => startGameSession(1);
-    document.getElementById('exitGameOverBtn').onclick = () => exitToMainMenu();
-    document.getElementById('victoryRestartBtn').onclick = () => startGameSession(1);
-    document.getElementById('victoryExitBtn').onclick = () => exitToMainMenu();
-    document.getElementById('exitMainBtn').onclick = () => { if(confirm('Exit game?')) window.close?.(); else exitToMainMenu(); };
+    document.getElementById('restartBtn').onclick = () => initAndStartGame(1);
+    document.getElementById('exitGameOverBtn').onclick = () => exitToMain();
+    document.getElementById('victoryRestartBtn').onclick = () => initAndStartGame(1);
+    document.getElementById('victoryExitBtn').onclick = () => exitToMain();
+    document.getElementById('exitMainBtn').onclick = () => { if(confirm('Exit game?')) exitToMain(); };
     document.getElementById('togglePassBtn').onclick = () => {
         const inp = document.getElementById('loginPassword');
         inp.type = inp.type === 'password' ? 'text' : 'password';
     };
     
-    // initial show login
-    initGameEngine();
+    // initialize background engine & show login
+    gameEngine = new RiverRunGame(canvas, (lvl) => {}, () => 0);
     hideAllScreens();
     screens.login.classList.remove('hidden');
     updateUIStats();
-    // background draw
-    function bgDraw() { if(gameEngine && !gameEngine.active) gameEngine.draw(); requestAnimationFrame(bgDraw); }
-    requestAnimationFrame(bgDraw);
+    // background draw loop
+    function backgroundDraw() { if(gameEngine && !gameEngine.active) gameEngine.draw(); requestAnimationFrame(backgroundDraw); }
+    backgroundDraw();
 </script>
 </body>
 </html>
